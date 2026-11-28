@@ -1,7 +1,15 @@
 const express = require('express')
 var morgan = require('morgan')
+var cors = require('cors')
+
+var corsOptions = {
+    origin: 'http://localhost:5173'
+}
+
 
 const app = express()
+app.use(cors(corsOptions))
+app.use(express.static('dist'))
 const PORT = 3001
 
 let persons = [
