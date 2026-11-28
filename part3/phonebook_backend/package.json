@@ -9,7 +9,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node index.js",
-    "build:ui": "rm -rf dist && cd ../phonebook_frontend && npm run build && cd ../phonebook_backend && cp -r ../phonebook_frontend/dist .",
+    "build:ui": "rm -rf dist && cd ../phonebook_frontend && npm install && npm run build && cd ../phonebook_backend && cp -r ../phonebook_frontend/dist .",
     "dev": "node --watch index.js"
   },
   "dependencies": {
