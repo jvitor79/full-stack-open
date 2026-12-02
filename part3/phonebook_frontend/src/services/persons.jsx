@@ -3,7 +3,12 @@ import axios from 'axios'
 const baseUrl = '/api/persons'
 
 const getAll = () => {
-  return axios.get(baseUrl).then(response => response.data)
+  return axios.get(baseUrl).then(response => {
+    if (!Array.isArray(response.data)) {
+      throw new Error('Expected an array of persons from the server')
+    }
+    return response.data
+  })
 }
 
 const create = (newPerson) => {

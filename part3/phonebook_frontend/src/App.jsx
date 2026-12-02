@@ -13,11 +13,20 @@ const App = () => {
   const [notificationMessage, setNotificationMessage] = useState(null)
   const [isError, setIsError] = useState(false)
 
+  const handleError = (message) => {
+    setNotificationMessage(message)
+    setIsError(true)
+    setTimeout(() => setNotificationMessage(null), 8000)
+  }
+
   useEffect(() => {
     personService.getAll()
       .then(data => setPersons(data))
+      .catch(error => {
+        console.error(error)
+        handleError('Failed to load persons from the server')
+      })
   }, [])
-
 
   const handleAddPerson = (event) => {
     event.preventDefault()
@@ -42,19 +51,17 @@ const App = () => {
             }).catch(error => {
               console.error(error)
               if (error.response && error.response.status === 404) {
-                setNotificationMessage(`Information of ${newName} has already been removed from server`)
+                handleError(`Information of ${newName} has already been removed from server`)
+                setPersons(persons.filter(p => p.id !== existingPerson.id))
+              } else if (error.response.data.error) {
+                handleError(error.response.data.error)
               } else {
-                setNotificationMessage(`Failed to update ${newName}'s number`)
+                handleError(`Failed to update ${newName}'s number`)
               }
-              setIsError(true)
-              setTimeout(() => setNotificationMessage(null), 8000)
-              setPersons(persons.filter(p => p.id !== existingPerson.id))
             })
         }
       } else {
-        setNotificationMessage(`${newName} is already added to phonebook`)
-        setIsError(true)
-        setTimeout(() => setNotificationMessage(null), 8000)
+        handleError(`${newName} is already added to phonebook`)
       }
 
       setNewName('')
@@ -68,6 +75,13 @@ const App = () => {
         setNotificationMessage(`Added ${newName}`)
         setIsError(false)
         setTimeout(() => setNotificationMessage(null), 8000)
+      }).catch(error => {
+        console.error(error)
+        if (error.response && error.response.data && error.response.data.error) {
+          handleError(error.response.data.error)
+        } else {
+          handleError(`Failed to add ${newName}`)
+        }
       })
 
     setNewName('')

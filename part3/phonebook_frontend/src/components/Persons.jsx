@@ -15,6 +15,10 @@ const Persons = ({ filteredPersons }) => {
         })
     }
   }
+  
+  if (!filteredPersons || filteredPersons.length === 0) {
+    return <p>No persons found</p>
+  }
 
   return (
     <table>

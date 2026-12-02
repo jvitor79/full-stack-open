@@ -1,20 +1,20 @@
 GET http://localhost:3001/api/persons
 
 ###
-GET http://localhost:3001/api/persons/info
+GET http://localhost:3001/api/info
 
 ###
-GET http://localhost:3001/api/persons/5
+GET http://localhost:3001/api/persons/0
 Content-Type: application/json
 
 ###
-DELETE http://localhost:3001/api/persons/2
+DELETE http://localhost:3001/api/persons/6b0eba070284a87098e06ac4
 
 ###
 POST http://localhost:3001/api/persons
 Content-Type: application/json
 
 {
-    "name": "John Doe",
+    "name": "Jo",
     "number": "123-4567890"
 }
